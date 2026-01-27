@@ -1,0 +1,201 @@
+label,count
+Glucose,3005265
+Potassium,2648172
+Sodium,2625912
+Chloride,2601418
+Creatinine,2587046
+Hematocrit,2580709
+Urea Nitrogen,2568501
+Hemoglobin,2563557
+Bicarbonate,2547064
+Anion Gap,2541356
+Platelet Count,2468141
+White Blood Cells,2427187
+MCHC,2423172
+Red Blood Cells,2423070
+MCH,2423069
+MCV,2423069
+RDW,2423001
+Magnesium,2355011
+Phosphate,2220218
+"Calcium, Total",2215315
+H,1525209
+L,1525204
+I,1525188
+RDW-SD,1414995
+PTT,1291900
+INR(PT),1213691
+PT,1213598
+pH,942505
+Alanine Aminotransferase (ALT),791536
+Asparate Aminotransferase (AST),790071
+"Bilirubin, Total",777135
+Alkaline Phosphatase,765466
+Specimen Type,752673
+pO2,636088
+Base Excess,635926
+Calculated Total CO2,635920
+pCO2,635826
+Lymphocytes,488301
+Monocytes,487047
+Eosinophils,475028
+Basophils,463738
+Lactate,462510
+Neutrophils,462112
+Lactate Dehydrogenase (LD),423524
+Albumin,412013
+Free Calcium,353140
+Estimated GFR (MDRD equation),298466
+Absolute Lymphocyte Count,271624
+Absolute Neutrophil Count,269273
+Absolute Eosinophil Count,269156
+Absolute Monocyte Count,269120
+Absolute Basophil Count,269119
+Bilirubin,247840
+Urobilinogen,247840
+Leukocytes,247840
+Specific Gravity,247840
+Urine Color,247840
+Urine Appearance,247840
+Nitrite,247840
+Protein,247840
+Ketone,247840
+Blood,247840
+Troponin T,243985
+"Potassium, Whole Blood",243853
+Oxygen Saturation,212215
+"Creatine Kinase, MB Isoenzyme",196723
+Creatine Kinase (CK),188088
+Length of Urine Collection,185056
+RBC,179833
+WBC,179833
+Epithelial Cells,179833
+Bacteria,179833
+Yeast,179832
+Platelet Smear,176112
+Immature Granulocytes,169094
+Intubated,168045
+Poikilocytosis,151342
+Anisocytosis,148725
+Bands,139710
+Macrocytes,135470
+Polychromasia,134350
+Hypochromia,132554
+"Fibrinogen, Functional",132443
+Microcytes,130369
+Metamyelocytes,128223
+Myelocytes,126613
+"Sodium, Whole Blood",123850
+Atypical Lymphocytes,121854
+Urine Mucous,121717
+"Hematocrit, Calculated",120564
+Temperature,116594
+Vancomycin,113517
+Uric Acid,97688
+Lipase,93499
+Ovalocytes,83650
+"Chloride, Whole Blood",77904
+Oxygen,77853
+"Creatinine, Urine",72684
+"Sodium, Urine",72427
+Ventilator,70053
+Thyroid Stimulating Hormone,67110
+tacroFK,66331
+PEEP,65265
+C-Reactive Protein,61354
+Nucleated Red Cells,60712
+Ferritin,60536
+Ventilation Rate,59885
+Triglycerides,58248
+"Osmolality, Urine",55903
+Green Top Hold (plasma),55820
+Blue Top Hold,54286
+Tidal Volume,53903
+Teardrop Cells,53204
+Hyaline Casts,52137
+Iron,50271
+Amylase,49747
+Transferrin,47688
+"Iron Binding Capacity, Total",47492
+Schistocytes,47255
+% Hemoglobin A1c,45344
+"Osmolality, Measured",44043
+RBC Morphology,42666
+eAG,40825
+"Bilirubin, Direct",39693
+Red Top Hold,39656
+Light Green Top Hold,39158
+"Potassium, Urine",39109
+Haptoglobin,38950
+"Urea Nitrogen, Urine",38613
+Polys,37777
+"Chloride, Urine",37193
+"Bilirubin, Indirect",34496
+Uhold,33864
+"Cholesterol, Total",33227
+Vitamin B12,32809
+"Reticulocyte Count, Automated",32706
+"Cholesterol, HDL",32149
+Cholesterol Ratio (Total/HDL),31432
+"Cholesterol, LDL, Calculated",30216
+"Urine tube, held",29849
+NTproBNP,29700
+Echinocytes,28804
+"Protein, Total",25110
+Hepatitis B Surface Antigen,24991
+EDTA Hold,24829
+Transitional Epithelial Cells,24586
+Hepatitis B Surface Antibody,23392
+Hepatitis C Virus Antibody,23381
+CK-MB Index,23235
+Acetaminophen,22876
+XUCU,21881
+Assist/Control,21863
+"Cocaine, Urine",21755
+"Reticulocyte Count, Absolute",21735
+Voided Specimen,21666
+"Amphetamine Screen, Urine",21589
+Salicylate,21583
+Blasts,21559
+"Benzodiazepine Screen, Urine",21503
+"Barbiturate Screen, Urine",21502
+Hepatitis B Virus Core Antibody,21500
+"Opiate Screen, Urine",21481
+"Methadone, Urine",21349
+Granulocyte Count,21130
+Cortisol,20891
+Ethanol,20775
+Estimated GFR (CKD- EPI Refit),20553
+Tricyclic Antidepressant Screen,20404
+Folate,19941
+"Total Protein, Urine",19337
+Phenytoin,19333
+HIV Screen,17565
+Heparin,16930
+Amorphous Crystals,16808
+Macrophage,16780
+D-Dimer,15785
+Protein/Creatinine Ratio,15505
+HPE1,15304
+Spherocytes,15189
+Target Cells,14586
+HPE2,14419
+Benzodiazepine Screen,14396
+Barbiturate Screen,14366
+HPE7,13927
+HPE3,13926
+"Thyroxine (T4), Free",13869
+Globulin,13407
+Cyclosporin,12969
+Monos,12841
+Required O2,12736
+Alveolar-arterial Gradient,12719
+Problem Specimen,12214
+Sedimentation Rate,12197
+Lymphs,11587
+"Total Nucleated Cells, CSF",11586
+"RBC, CSF",11490
+"Calculated Bicarbonate, Whole Blood",11342
+ARCH-1,11239
+Immunoglobulin G,10946
+Elliptocytes,10803

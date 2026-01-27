@@ -1,0 +1,14 @@
+[project]
+name = "labmae"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "google-auth>=2.45.0",
+    "google-auth-oauthlib>=1.2.2",
+    "google-cloud-bigquery>=3.39.0",
+    "numpy>=2.3.5",
+    "pandas>=2.2.3",
+    "python-dotenv>=1.2.1",
+    "timm>=1.0.22",
+    "torch>=2.9.1",
+]
