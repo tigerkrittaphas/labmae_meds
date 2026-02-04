@@ -102,6 +102,7 @@ def main() -> None:
     lab_adm = lab.join(adm_filtered, on=["hadm_id"], how="left")
 
     # sorted by charttime
+    print("Sorting lab_adm by subject_id and charttime... (This step takes a while ~ 20 mins)")
     lab_adm = lab_adm.sort(["subject_id", "charttime"])
 
     # bfill admittime
