@@ -1,28 +1,52 @@
-# Lab-MAE Data preprocessing
+# Lab-MAE Data Preprocessing
 
 Source: MIMIC-IV v3.1 on Google BigQuery
 
-1. Run to get download the data (ensure proper gcloud authentication)
+This pipeline now exports **Parquet** from BigQuery and uses `preprocess.py` to join admissions + lab vocab.
+
+## 1) Export from BigQuery (Parquet)
+
+Ensure gcloud authentication is set up (ADC).
+
 ```bash
-uv run python src/data_preprocess/bigquery.py src/data_preprocess/sql/alllabs.sql
-# writes data/alllabs.csv
+uv run src/data_preprocess/bigquery.py src/data_preprocess/sql/lab_events_sequence.sql
+# writes src/data_preprocess/data/lab_events_sequence.parquet
+
+uv run src/data_preprocess/bigquery.py src/data_preprocess/sql/all_admissions.sql
+# writes src/data_preprocess/data/all_admissions.parquet
 ```
 
-2. Run preprocess.py to clean up the data (this python file will look for .csv files in data/ (default))
+If you want to control the output location:
+
 ```bash
-uv run python src/data_preprocess/preprocess.py  # reads data/alllabs.csv and writes X_train.csv / X_test.csv
+uv run src/data_preprocess/bigquery.py src/data_preprocess/sql/lab_events_sequence.sql \
+  --output /path/to/lab_events_sequence.parquet
 ```
 
-## Admission-level lab sequences (EHR event format)
+## 2) Run preprocessing (Parquet in, Parquet out)
 
-1. Export lab events with timestamps and values:
+`preprocess.py` reads the lab events + admissions parquet files, backfills admission IDs, and joins lab labels.
+
 ```bash
-uv run python src/data_preprocess/bigquery.py src/data_preprocess/sql/lab_events_sequence.sql
-# writes data/lab_events_sequence.csv
+uv run src/data_preprocess/preprocess.py src/data_preprocess/data
+# writes:
+# - src/data_preprocess/data/lab_events_with_adm.parquet
+# - src/data_preprocess/data/lab_events_with_adm_labeled.parquet
 ```
 
-2. Build admission-level sequences (one record per admission with event triads):
+Custom input/output paths:
+
 ```bash
-uv run python src/data_preprocess/sequence_preprocess.py
-# writes data/lab_admission_sequences.jsonl
+uv run src/data_preprocess/preprocess.py \
+  --lab-parquet /path/to/lab_events_sequence.parquet \
+  --adm-parquet /path/to/all_admissions.parquet \
+  --vocab-csv /path/to/vocab_labs.csv \
+  --output-with-adm /path/to/lab_events_with_adm.parquet \
+  --output-with-labels /path/to/lab_events_with_adm_labeled.parquet
+```
+
+Skip the vocab join:
+
+```bash
+uv run src/data_preprocess/preprocess.py --skip-vocab
 ```

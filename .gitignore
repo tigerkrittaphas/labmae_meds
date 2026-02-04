@@ -1,3 +1,4 @@
 .venv
+.env
 secrets
 src/data_preprocess/data/
