@@ -56,9 +56,9 @@ def parse_args() -> argparse.Namespace:
         help="Output parquet after vocab labels join.",
     )
     parser.add_argument(
-        "--skip-vocab",
+        "--join-vocab",
         action="store_true",
-        help="Skip vocab label join and output.",
+        help="Join vocab label join and output.",
     )
     return parser.parse_args()
 
@@ -78,14 +78,14 @@ def main() -> None:
     lab = pl.read_parquet(lab_path, use_pyarrow=True)
     adm = pl.read_parquet(adm_path, use_pyarrow=True)
 
-    # ed time to admit
-    adm = adm.with_columns(
-        (pl.col("admittime") - pl.col("edregtime"))
-        .dt.total_minutes()
-        .alias("ed_to_admit")
-    )
-    missing_ratio = (adm["edregtime"].is_null().sum() / len(adm)) if len(adm) else 0
-    print(f"Missing data {missing_ratio}")
+    # # ed time to admit
+    # adm = adm.with_columns(
+    #     (pl.col("admittime") - pl.col("edregtime"))
+    #     .dt.total_minutes()
+    #     .alias("ed_to_admit")
+    # )
+    # missing_ratio = (adm["edregtime"].is_null().sum() / len(adm)) if len(adm) else 0
+    # print(f"Missing data {missing_ratio}")
 
     # Extract important data from adm
     adm_filtered = adm.select(
@@ -118,8 +118,8 @@ def main() -> None:
     lab_adm = lab_adm.with_columns(
         [
             (
-                pl.col("admittime_filled") - pl.col("charttime")
-                < pl.duration(hours=24)
+                (pl.col("admittime_filled") - pl.col("charttime") >= pl.duration(hours=0))
+                & (pl.col("admittime_filled") - pl.col("charttime") <= pl.duration(hours=24))
             ).alias("before_admit_24h")
         ]
     )
@@ -127,7 +127,7 @@ def main() -> None:
     # Backfill the hadm_id when before_admit_24h is True
     lab_adm = lab_adm.with_columns(
         [
-            pl.when(pl.col("before_admit_24h"))
+            pl.when(pl.col("before_admit_24h") & pl.col("hadm_id").is_null())
             .then(pl.col("hadm_id").backward_fill().over("subject_id"))
             .otherwise(pl.col("hadm_id"))
             .alias("hadm_id_filled")
@@ -146,7 +146,7 @@ def main() -> None:
     lab_adm.write_parquet(output_with_adm, use_pyarrow=True)
     print(f"Wrote {output_with_adm}")
 
-    if args.skip_vocab:
+    if not args.join_vocab:
         return
 
     lab_vocab = pl.read_csv(vocab_path)
